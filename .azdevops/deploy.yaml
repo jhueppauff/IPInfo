@@ -30,6 +30,19 @@ stages:
       vmImage: $(vmImageName)
 
     steps:
+    - task: UseDotNet@2
+      displayName: Install .NET SDK
+      inputs:
+        packageType: 'sdk'
+        version: '11.0.x'
+
+    - task: DotNetCoreCLI@2
+      displayName: Test
+      inputs:
+        command: 'test'
+        projects: '$(Build.SourcesDirectory)/tests/*.csproj'
+        arguments: --configuration Release
+
     - task: DotNetCoreCLI@2
       displayName: Build
       inputs:
