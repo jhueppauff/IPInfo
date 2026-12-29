@@ -54,6 +54,7 @@ resource functionApp 'Microsoft.Web/sites@2020-06-01' = {
     serverFarmId: hostingPlan.id
     clientAffinityEnabled: true
     siteConfig: {
+      netFrameworkVersion: 'v11.0'
       appSettings: [
         {
           'name': 'APPINSIGHTS_INSTRUMENTATIONKEY'
